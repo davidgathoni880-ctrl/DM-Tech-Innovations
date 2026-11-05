@@ -3,7 +3,7 @@
   <title id="logoTitle">DavieTech Innovations</title>
 
   <!-- Background -->
-  <rect width="620" height="150" rx="12" fill="#ffffff"/>
+  <rect width="620" height="150" rx="12" fill="#862665"/>
 
   <!-- Digital emblem -->
   <g fill="none" stroke-linecap="round" stroke-linejoin="round">
