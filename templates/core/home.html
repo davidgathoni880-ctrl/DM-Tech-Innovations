@@ -1,31 +1,33 @@
+
 {% extends 'base.html' %}
+{% load static %}
 {% block content %}
 <!-- 
       HERO SECTION
       CENTERED CONTENT + ANIMATED CPU
 -->
 
-<section class="hero-section bg-dark text-white" style="text-align: center; width: 100%;">
+<section class="hero-section" style="text-align: center; width: 100%;">
 
-    <div class="container" style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
+    <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;">
 
         <div class="hero-content" style="width: 100%; max-width: 900px; display: flex; flex-direction: column; align-items: center; text-align: center;">
 
             <!-- Small Heading -->
-            <p class="text-primary text-uppercase fw-bold mb-3" style="text-align: center; margin-left: auto; margin-right: auto;">
+            <p style="text-align: center; margin-left: auto; margin-right: auto; color: #0d6efd;; font-family: Arial, Helvetica, sans-serif;">
                 ICT • WEB • AI • DIGITAL SOLUTIONS
             </p>
 
             <!-- Main Heading -->
-            <h1 class="display-3 fw-bold mb-4" style="text-align: center; margin-left: auto; margin-right: auto;">
+            <h1 style="text-align: center; margin-left: auto; margin-right: auto; font-family: sans-serif; font-size: 60px;">
                 Technology Solutions
-                <span class="text-primary">
+                <span style="color: #0d6efd;;">
                     That Help Your Business Grow.
                 </span>
             </h1>
 
             <!-- Description -->
-            <p class="lead text-light mb-4" style="text-align: center; margin-left: auto; margin-right: auto; max-width: 600px;">
+            <p style="text-align: center; margin-left: auto; margin-right: auto; max-width: 600px;">
                 We provide professional computer services,
                 ICT and AI training, website development,
                 graphic design, web hosting and business
@@ -33,20 +35,14 @@
             </p>
 
             <!-- Buttons -->
-            <div class="hero-buttons d-flex flex-wrap justify-content-center gap-3" style="width: 100%; justify-content: center; align-items: center;">
+            <div class="hero-buttons" style="width: 100%; justify-content: center; align-items: center;">
 
-                <a
-                    href="#services"
-                    class="btn btn-primary btn-lg px-4"
-                >
+                <a href="#services">
                     <i class="bi bi-grid me-1"></i>
                     Our Services
                 </a>
 
-                <a
-                    href="#contact"
-                    class="btn btn-outline-light btn-lg px-4"
-                >
+                <a href="#contact">
                     <i class="bi bi-chat-dots me-1"></i>
                     Contact Us
                 </a>
@@ -54,45 +50,46 @@
             </div>
 
             <!-- Trust Information -->
-            <div class="hero-trust row mt-5 g-3 justify-content-center" style="width: 100%; text-align: center; justify-content: center;">
+            <div class="hero-trust" style="width: 100%; text-align: center; justify-content: center;">
 
-                <div class="col-sm-4" style="text-align: center;">
+                <div style="text-align: center;">
                     <div class="hero-trust-item" style="display: flex; justify-content: center; align-items: center; gap: 8px;">
-                        <i class="bi bi-check-circle-fill text-primary"></i>
+                        <i class="bi bi-check-circle-fill"></i>
                         <span>Professional Service</span>
                     </div>
                 </div>
 
-                <div class="col-sm-4" style="text-align: center;">
+                <div style="text-align: center;">
                     <div class="hero-trust-item" style="display: flex; justify-content: center; align-items: center; gap: 8px;">
-                        <i class="bi bi-check-circle-fill text-primary"></i>
+                        <i class="bi bi-check-circle-fill"></i>
                         <span>Reliable Solutions</span>
                     </div>
                 </div>
 
-                <div class="col-sm-4" style="text-align: center;">
+                <div style="text-align: center;">
                     <div class="hero-trust-item" style="display: flex; justify-content: center; align-items: center; gap: 8px;">
-                        <i class="bi bi-check-circle-fill text-primary"></i>
+                        <i class="bi bi-check-circle-fill"></i>
                         <span>Business Focused</span>
                     </div>
                 </div>
 
             </div>
 
-            <!-- Animated CPU (Placed below text to feel like a new page) -->
+            <!-- Animated CPU -->
             <div class="hero-visual" style="margin-top: 5vh; min-height: 8vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; ">
 
                 <div class="hero-icon-wrapper" style="display: flex; justify-content: center; align-items: center;">
 
-                    <i class="bi bi-cpu hero-main-icon" style="font-size: 5rem;"></i>
-
+                    <img src="{% static 'images/icon.png' %}"
+                        alt="DavieTech Innovations Laptop"
+                        class="hero-laptop-image">
                 </div>
 
-                <h3 class="fw-bold mt-4" style="text-align: center;">
+                <h3 style="text-align: center;">
                     DavieTechInnovations
                 </h3>
 
-                <p class="text-light" style="text-align: center;">
+                <p style="text-align: center;">
                     Empowering people and businesses
                     through technology.
                 </p>
@@ -105,77 +102,74 @@
 
 </section>
 
-<!--  
+<!--
      ABOUT SECTION
-     -->
+-->
 
-<section id="about" class="about-section py-5">
+<section id="about" class="about-section">
 
- 
-<div class="container py-5">
+<div>
 
     <div class="about-centered">
 
         <!-- About Content -->
         <div class="about-content">
 
-            <p class="text-primary text-uppercase fw-bold mb-2 about-animate">
+            <p class="about-animate">
                 About Us
             </p>
 
-            <h2 class="display-5 fw-bold mb-4 about-animate">
+            <h2 class="about-animate">
                 Technology Solutions Built for You
             </h2>
 
-            <p class="lead text-muted about-animate">
+            <p class="about-animate">
                 DavieTech Innovations is a technology and digital
                 solutions company focused on helping individuals,
                 students and businesses use technology effectively.
             </p>
 
-            <p class="text-muted about-animate">
+            <p class="about-animate">
                 We provide professional computer services,
                 ICT and AI training, website design and development,
                 graphic design, web hosting, maintenance and
                 business automation solutions.
             </p>
 
-            <p class="text-muted about-animate">
+            <p class="about-animate">
                 Our goal is to provide practical, reliable and
                 affordable technology solutions that help our
                 clients work smarter, improve productivity and
                 grow their businesses.
             </p>
 
-            <a
-                href="#services"
-                class="btn btn-primary px-4 mt-3 about-animate"
-            >
+            <a href="#services"  class="about-animate" style="background-color: #0d6efd; color: white; padding: 10px 30px; border-radius: 10px; ">
                 Explore Our Services
                 <i class="bi bi-arrow-right ms-2"></i>
             </a>
 
         </div>
 
-
         <!-- About Features -->
         <div class="about-features">
 
             <div class="about-card">
 
-                <div class="row g-4">
+                <div>
 
-                    <div class="col-sm-6">
+                    <div>
 
                         <div class="about-feature about-animate">
 
-                            <i class="bi bi-lightning-charge-fill"></i>
+                            <img src="{% static 'images/images.jpg' %}"
+                                alt="Practical Solutions"
+                                class="about-feature-image">
 
-                            <h5 class="fw-bold mt-3">
+                            <h5>
                                 Practical Solutions
                             </h5>
 
-                            <p class="text-muted mb-0">
+                            <p>
                                 Technology solutions designed
                                 to solve real-world problems.
                             </p>
@@ -184,18 +178,19 @@
 
                     </div>
 
-
-                    <div class="col-sm-6">
+                    <div>
 
                         <div class="about-feature about-animate">
 
-                            <i class="bi bi-people-fill"></i>
+                            <img src="{% static 'images/focused.jpg' %}"
+                                alt="Practical Solutions"
+                                class="about-feature-image">
 
-                            <h5 class="fw-bold mt-3">
+                            <h5>
                                 Customer Focused
                             </h5>
 
-                            <p class="text-muted mb-0">
+                            <p>
                                 We focus on understanding our
                                 clients and their needs.
                             </p>
@@ -204,18 +199,19 @@
 
                     </div>
 
-
-                    <div class="col-sm-6">
+                    <div>
 
                         <div class="about-feature about-animate">
 
-                            <i class="bi bi-cpu-fill"></i>
+                            <img src="{% static 'images/technology.jpg' %}"
+                                alt="Practical Solutions"
+                                class="about-feature-image">
 
-                            <h5 class="fw-bold mt-3">
+                            <h5>
                                 Modern Technology
                             </h5>
 
-                            <p class="text-muted mb-0">
+                            <p>
                                 We use modern tools and technologies
                                 to build effective solutions.
                             </p>
@@ -224,18 +220,19 @@
 
                     </div>
 
-
-                    <div class="col-sm-6">
+                    <div>
 
                         <div class="about-feature about-animate">
 
-                            <i class="bi bi-graph-up-arrow"></i>
+                            <img src="{% static 'images/growth.jpg' %}"
+                                alt="Practical Solutions"
+                                class="about-feature-image">
 
-                            <h5 class="fw-bold mt-3">
+                            <h5>
                                 Built for Growth
                             </h5>
 
-                            <p class="text-muted mb-0">
+                            <p>
                                 Our solutions help individuals and
                                 businesses grow digitally.
                             </p>
@@ -253,253 +250,385 @@
     </div>
 
 </div>
- 
+
+</section>
+
+<!-
+<!-- SERVICES SECTION -->
+
+<section id="services" class="services-section">
+
+    <div class="services-container">
+
+        <div class="services-heading">
+
+            <p>What We Do</p>
+
+            <h2>Our Services</h2>
+
+            <p class="section-subtitle">
+                Professional technology services designed
+                to help individuals and businesses solve
+                problems, improve productivity and grow digitally.
+            </p>
+
+        </div>
+
+        <div class="service-grid">
+
+            <!-- SERVICE 1 -->
+            <div class="service-card">
+
+                <div class="service-icon">
+                    <img src="{% static 'images/maintenance.jpg' %}"
+                         alt="Computer Maintenance"
+                         class="service-image">
+                </div>
+
+                <h4>Computer Maintenance</h4>
+
+                <p>
+                    Computer maintenance, troubleshooting,
+                    software installation, updates and technical
+                    support both onsite and virtually.
+                </p>
+
+                <a href="#contact">
+                    Learn More →
+                </a>
+
+            </div>
+
+            <!-- SERVICE 2 -->
+            <div class="service-card">
+
+                <div class="service-icon">
+                    <img src="{% static 'images/web.jpg' %}"
+                         alt="Web Design"
+                         class="service-image">
+                </div>
+
+                <h4>Web Design & Development</h4>
+
+                <p>
+                    Modern, responsive and professional
+                    websites for individuals, businesses,
+                    organizations and e-commerce businesses.
+                </p>
+
+                <a href="#contact">
+                    Learn More →
+                </a>
+
+            </div>
+
+            <!-- SERVICE 3 -->
+            <div class="service-card">
+
+                <div class="service-icon">
+                    <img src="{% static 'images/auto.jpg' %}"
+                         alt="AI Solutions"
+                         class="service-image">
+                </div>
+
+                <h4>AI Solutions & Automation</h4>
+
+                <p>
+                    AI integration, business automation,
+                    intelligent tools and digital solutions
+                    that help businesses save time and work smarter.
+                </p>
+
+                <a href="#contact">
+                    Learn More →
+                </a>
+
+            </div>
+
+            <!-- SERVICE 4 -->
+            <div class="service-card">
+
+                <div class="service-icon">
+                    <img src="{% static 'images/training.jpg' %}"
+                         alt="IT and AI Training"
+                         class="service-image">
+                </div>
+
+                <h4>IT & AI Training</h4>
+
+                <p>
+                    Practical computer basics, ICT,
+                    artificial intelligence and digital
+                    skills training for students and professionals.
+                </p>
+
+                <a href="#contact">
+                    Learn More →
+                </a>
+
+            </div>
+
+            <!-- SERVICE 5 -->
+            <div class="service-card">
+
+                <div class="service-icon">
+                    <img src="{% static 'images/graphic.jpg' %}"
+                         alt="Graphic Design"
+                         class="service-image">
+                </div>
+
+                <h4>Graphic Design</h4>
+
+                <p>
+                    Professional logos, posters, flyers,
+                    social media graphics, business materials
+                    and other visual designs.
+                </p>
+
+                <a href="#contact">
+                    Learn More →
+                </a>
+
+            </div>
+
+            <!-- SERVICE 6 -->
+            <div class="service-card">
+
+                <div class="service-icon">
+                    <img src="{% static 'images/hosting.jpg' %}"
+                         alt="Web Hosting"
+                         class="service-image">
+                </div>
+
+                <h4>Web Hosting & Maintenance</h4>
+
+                <p>
+                    Reliable website hosting, domain support,
+                    website updates, backups, security and
+                    ongoing technical maintenance.
+                </p>
+
+                <a href="#contact">
+                    Learn More →
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
 
 </section>
 
 <!--
-     SERVICES SECTION
-     -->
+     TRAINING SECTION
+-->
 
-<section
-    id="services"
-    class="services-section py-5 bg-light"
->
+<section id="training" class="training-section">
 
+<div>
 
-<div class="container py-5">
+    <div class="services-heading">
 
-    <div class="text-center mb-5 services-heading">
-
-        <p class="text-primary text-uppercase fw-bold mb-2">
-            What We Do
+        <p>
+            LEARN & GROW
         </p>
 
-        <h2 class="display-5 fw-bold">
-            Our Services
+        <h2>
+            ICT & AI Training
         </h2>
 
-        <p class="lead text-muted mx-auto section-subtitle">
-            Professional technology services designed
-            to help individuals and businesses solve
-            problems, improve productivity and grow digitally.
+        <p class="training-intro">
+            Practical technology training designed to build
+            useful digital skills for individuals, students,
+            professionals and businesses.
         </p>
 
     </div>
 
+    <div>
 
-    <div class="row g-4">
+        <!-- Training 1 -->
+        <div>
 
-        <!-- SERVICE 1 -->
-        <div class="col-md-6 col-lg-4">
+            <div class="training-card">
 
-            <div class="card service-card h-100 shadow-sm">
-
-                <div class="card-body text-center">
-
-                    <div class="service-icon mb-4">
-                        <i class="bi bi-pc-display"></i>
+                <div class="training-icon">
+                    <div class="training-icon">
+                        <img src="{% static 'images/basic.jpg' %}"
+                            alt="Computer Training"
+                            class="training-image">
                     </div>
-
-                    <h4 class="fw-bold mb-3">
-                        Computer Services
-                    </h4>
-
-                    <p class="text-muted">
-                        Computer maintenance,
-                        troubleshooting, software installation,
-                        updates and technical support both onsite and virtually.
-                    </p>
-
-                    <a
-                        href="#contact"
-                        class="btn btn-outline-primary mt-3"
-                    >
-                        Learn More
-                        <i class="bi bi-arrow-right"></i>
-                    </a>
-
                 </div>
+
+                <span class="training-category">
+                    Beginner
+                </span>
+
+                <h3>
+                    Computer Basics
+                </h3>
+
+                <p>
+                    Learn essential computer skills including
+                    Windows, files and folders, internet usage,
+                    email and everyday computer operations.
+                </p>
 
             </div>
 
         </div>
 
+        <!-- Training 2 -->
+        <div>
 
-        <!-- SERVICE 2 -->
-        <div class="col-md-6 col-lg-4">
+            <div class="training-card">
 
-            <div class="card service-card h-100 shadow-sm">
-
-                <div class="card-body text-center">
-
-                    <div class="service-icon mb-4">
-                        <i class="bi bi-code-slash"></i>
+                <div class="training-icon">
+                    <div class="training-icon">
+                        <img src="{% static 'images/training.jpg' %}"
+                            alt="Computer Training"
+                            class="training-image">
                     </div>
-
-                    <h4 class="fw-bold mb-3">
-                        Web Design & Development
-                    </h4>
-
-                    <p class="text-muted">
-                        Modern, responsive and professional
-                        websites for individuals, businesses,
-                        organizations and e-commerce businesses.
-                    </p>
-
-                    <a
-                        href="#contact"
-                        class="btn btn-outline-primary mt-3"
-                    >
-                        Learn More
-                        <i class="bi bi-arrow-right"></i>
-                    </a>
-
                 </div>
+
+                <span class="training-category">
+                    ICT Skills
+                </span>
+
+                <h3>
+                    ICT Training
+                </h3>
+
+                <p>
+                    Develop practical ICT skills for school,
+                    office work, business operations and
+                    professional development.
+                </p>
 
             </div>
 
         </div>
 
+        <!-- Training 3 -->
+        <div>
 
-        <!-- SERVICE 3 -->
-        <div class="col-md-6 col-lg-4">
+            <div class="training-card">
 
-            <div class="card service-card h-100 shadow-sm">
-
-                <div class="card-body text-center">
-
-                    <div class="service-icon mb-4">
-                        <i class="bi bi-robot"></i>
+                <div class="training-icon">
+                    <div class="training-icon">
+                        <img src="{% static 'images/ai.jpg' %}"
+                            alt="Computer Training"
+                            class="training-image">
                     </div>
-
-                    <h4 class="fw-bold mb-3">
-                        AI Solutions & Automation
-                    </h4>
-
-                    <p class="text-muted">
-                        AI integration, business automation,
-                        intelligent tools and digital solutions
-                        that help businesses save time and work smarter.
-                    </p>
-
-                    <a
-                        href="#contact"
-                        class="btn btn-outline-primary mt-3"
-                    >
-                        Learn More
-                        <i class="bi bi-arrow-right"></i>
-                    </a>
-
                 </div>
+
+                <span class="training-category">
+                    Emerging Technology
+                </span>
+
+                <h3>
+                    Artificial Intelligence
+                </h3>
+
+                <p>
+                    Learn how modern AI tools can be used for
+                    productivity, content creation, business
+                    processes and digital innovation.
+                </p>
 
             </div>
 
         </div>
 
+        <!-- Training 4 -->
+        <div>
 
-        <!-- SERVICE 4 -->
-        <div class="col-md-6 col-lg-4">
+            <div class="training-card">
 
-            <div class="card service-card h-100 shadow-sm">
-
-                <div class="card-body text-center">
-
-                    <div class="service-icon mb-4">
-                        <i class="bi bi-mortarboard"></i>
+                <div class="training-icon">
+                    <div class="training-icon">
+                        <img src="{% static 'images/dev.jpg' %}"
+                            alt="Computer Training"
+                            class="training-image">
                     </div>
-
-                    <h4 class="fw-bold mb-3">
-                        ICT & AI Training
-                    </h4>
-
-                    <p class="text-muted">
-                        Practical computer basics, ICT,
-                        artificial intelligence and digital
-                        skills training for students and professionals.
-                    </p>
-
-                    <a
-                        href="#contact"
-                        class="btn btn-outline-primary mt-3"
-                    >
-                        Learn More
-                        <i class="bi bi-arrow-right"></i>
-                    </a>
-
                 </div>
+
+                <span class="training-category">
+                    Development
+                </span>
+
+                <h3>
+                    Web Development
+                </h3>
+
+                <p>
+                    Learn the fundamentals of building modern
+                    websites using HTML, CSS, JavaScript,
+                    Python and Django.
+                </p>
 
             </div>
 
         </div>
 
+        <!-- Training 5 -->
+        <div>
 
-        <!-- SERVICE 5 -->
-        <div class="col-md-6 col-lg-4">
+            <div class="training-card">
 
-            <div class="card service-card h-100 shadow-sm">
-
-                <div class="card-body text-center">
-
-                    <div class="service-icon mb-4">
-                        <i class="bi bi-palette"></i>
+                <div class="training-icon">
+                    <div class="training-icon">
+                        <img src="{% static 'images/creat.jpg' %}"
+                            alt="Computer Training"
+                            class="training-image">
                     </div>
-
-                    <h4 class="fw-bold mb-3">
-                        Graphic Design
-                    </h4>
-
-                    <p class="text-muted">
-                        Professional logos, posters, flyers,
-                        social media graphics, business materials
-                        and other visual designs.
-                    </p>
-
-                    <a
-                        href="#contact"
-                        class="btn btn-outline-primary mt-3"
-                    >
-                        Learn More
-                        <i class="bi bi-arrow-right"></i>
-                    </a>
-
                 </div>
+
+                <span class="training-category">
+                    Creative Skills
+                </span>
+
+                <h3>
+                    Graphic Design
+                </h3>
+
+                <p>
+                    Develop practical graphic design skills for
+                    branding, social media, marketing materials
+                    and digital content.
+                </p>
 
             </div>
 
         </div>
 
+        <!-- Training 6 -->
+        <div>
 
-        <!-- SERVICE 6 -->
-        <div class="col-md-6 col-lg-4">
+            <div class="training-card">
 
-            <div class="card service-card h-100 shadow-sm">
-
-                <div class="card-body text-center">
-
-                    <div class="service-icon mb-4">
-                        <i class="bi bi-cloud-arrow-up"></i>
+                <div class="training-icon">
+                    <div class="training-icon">
+                        <img src="{% static 'images/bs.jpg' %}"
+                            alt="Computer Training"
+                            class="training-image">
                     </div>
-
-                    <h4 class="fw-bold mb-3">
-                        Web Hosting & Maintenance
-                    </h4>
-
-                    <p class="text-muted">
-                        Reliable website hosting, domain support,
-                        website updates, backups, security and
-                        ongoing technical maintenance.
-                    </p>
-
-                    <a
-                        href="#contact"
-                        class="btn btn-outline-primary mt-3"
-                    >
-                        Learn More
-                        <i class="bi bi-arrow-right"></i>
-                    </a>
-
                 </div>
+
+                <span class="training-category">
+                    Professional
+                </span>
+
+                <h3>
+                    Digital Business Skills
+                </h3>
+
+                <p>
+                    Learn practical digital tools and workflows
+                    that can improve productivity and support
+                    modern business operations.
+                </p>
 
             </div>
 
@@ -509,17 +638,15 @@
 
 </div>
 
-
 </section>
 
-<!-- 
+<!--
      PRICING SECTION
-     -->
+-->
 
 <section id="pricing" class="pricing-section reveal">
 
-
-<div class="container">
+<div>
 
     <div class="pricing-heading">
 
@@ -538,7 +665,6 @@
         </p>
 
     </div>
-
 
     <div class="pricing-grid">
 
@@ -577,7 +703,6 @@
             </a>
 
         </div>
-
 
         <!-- BUSINESS -->
         <div class="pricing-card popular">
@@ -621,7 +746,6 @@
 
         </div>
 
-
         <!-- E-COMMERCE -->
         <div class="pricing-card">
 
@@ -659,7 +783,6 @@
             </a>
 
         </div>
-
 
         <!-- PROFESSIONAL -->
         <div class="pricing-card">
@@ -701,7 +824,6 @@
 
     </div>
 
-
     <div class="pricing-footer">
 
         <p>
@@ -716,45 +838,47 @@
     </div>
 
 </div>
- 
 
 </section>
 
-<!--  
+<!--
      PORTFOLIO SECTION
-       -->
+-->
 
-<section id="portfolio" class="portfolio-section py-5">
- 
-<div class="container">
+<section id="portfolio" class="portfolio-section">
 
-    <div class="services-heading text-center mb-5">
+<div>
 
-        <p class="text-primary text-uppercase fw-bold mb-2">
+    <div class="services-heading">
+
+        <p>
             OUR WORK
         </p>
 
-        <h2 class="display-5 fw-bold mb-3">
+        <h2>
             Featured Projects
         </h2>
 
-        <p class="text-muted mx-auto portfolio-intro">
+        <p class="portfolio-intro">
             Practical technology solutions designed to help
             individuals and businesses work, grow and succeed.
         </p>
 
     </div>
 
-
-    <div class="row g-4">
+    <div>
 
         <!-- Project 1 -->
-        <div class="col-md-6 col-lg-4">
+        <div>
 
-            <div class="portfolio-card h-100">
+            <div class="portfolio-card">
 
                 <div class="portfolio-icon">
-                    <i class="bi bi-globe2"></i>
+                    <div class="portfolio-icon">
+                        <img src="{% static 'images/bs.jpg' %}"
+                            alt="Website Development Project"
+                            class="portfolio-image">
+                    </div>
                 </div>
 
                 <div class="portfolio-content">
@@ -784,14 +908,15 @@
 
         </div>
 
-
         <!-- Project 2 -->
-        <div class="col-md-6 col-lg-4">
+        <div>
 
-            <div class="portfolio-card h-100">
+            <div class="portfolio-card">
 
                 <div class="portfolio-icon">
-                    <i class="bi bi-cart3"></i>
+                    <img src="{% static 'images/ec.jpg' %}"
+                            alt="Website Development Project"
+                            class="portfolio-image">
                 </div>
 
                 <div class="portfolio-content">
@@ -821,14 +946,15 @@
 
         </div>
 
-
         <!-- Project 3 -->
-        <div class="col-md-6 col-lg-4">
+        <div>
 
-            <div class="portfolio-card h-100">
+            <div class="portfolio-card">
 
                 <div class="portfolio-icon">
-                    <i class="bi bi-robot"></i>
+                    <img src="{% static 'images/auto.jpg' %}"
+                            alt="Website Development Project"
+                            class="portfolio-image">
                 </div>
 
                 <div class="portfolio-content">
@@ -858,14 +984,15 @@
 
         </div>
 
-
         <!-- Project 4 -->
-        <div class="col-md-6 col-lg-4">
+        <div>
 
-            <div class="portfolio-card h-100">
+            <div class="portfolio-card">
 
                 <div class="portfolio-icon">
-                    <i class="bi bi-mortarboard"></i>
+                    <img src="{% static 'images/training.jpg' %}"
+                            alt="Website Development Project"
+                            class="portfolio-image">
                 </div>
 
                 <div class="portfolio-content">
@@ -895,14 +1022,15 @@
 
         </div>
 
-
         <!-- Project 5 -->
-        <div class="col-md-6 col-lg-4">
+        <div>
 
-            <div class="portfolio-card h-100">
+            <div class="portfolio-card">
 
                 <div class="portfolio-icon">
-                    <i class="bi bi-palette"></i>
+                    <img src="{% static 'images/graphic.jpg' %}"
+                            alt="Website Development Project"
+                            class="portfolio-image">
                 </div>
 
                 <div class="portfolio-content">
@@ -932,14 +1060,15 @@
 
         </div>
 
-
         <!-- Project 6 -->
-        <div class="col-md-6 col-lg-4">
+        <div>
 
-            <div class="portfolio-card h-100">
+            <div class="portfolio-card">
 
                 <div class="portfolio-icon">
-                    <i class="bi bi-cloud-check"></i>
+                    <img src="{% static 'images/wm.jpg' %}"
+                            alt="Website Development Project"
+                            class="portfolio-image">
                 </div>
 
                 <div class="portfolio-content">
@@ -972,250 +1101,41 @@
     </div>
 
 </div>
- 
 
 </section>
 
-<!--  
-     TRAINING SECTION
-      -->
-
-<section id="training" class="training-section py-5">
-
- 
-<div class="container">
-
-    <div class="services-heading text-center mb-5">
-
-        <p class="text-primary text-uppercase fw-bold mb-2">
-            LEARN & GROW
-        </p>
-
-        <h2 class="display-5 fw-bold mb-3">
-            ICT & AI Training
-        </h2>
-
-        <p class="text-muted mx-auto training-intro">
-            Practical technology training designed to build
-            useful digital skills for individuals, students,
-            professionals and businesses.
-        </p>
-
-    </div>
 
 
-    <div class="row g-4">
+<!--
+   
+<!-- BLOG SECTION -->
 
-        <!-- Training 1 -->
-        <div class="col-md-6 col-lg-4">
+<section id="blog" class="blog-section">
 
-            <div class="training-card h-100">
+    <div class="blog-container">
 
-                <div class="training-icon">
-                    <i class="bi bi-pc-display"></i>
-                </div>
+        <div class="services-heading">
 
-                <span class="training-category">
-                    Beginner
-                </span>
+            <p>KNOWLEDGE & INSIGHTS</p>
 
-                <h3>
-                    Computer Basics
-                </h3>
+            <h2>Latest from Our Blog</h2>
 
-                <p>
-                    Learn essential computer skills including
-                    Windows, files and folders, internet usage,
-                    email and everyday computer operations.
-                </p>
-
-            </div>
+            <p class="blog-intro">
+                Helpful technology insights, practical tips and
+                ideas to help you make better use of digital tools.
+            </p>
 
         </div>
 
+        <div class="blog-grid">
 
-        <!-- Training 2 -->
-        <div class="col-md-6 col-lg-4">
-
-            <div class="training-card h-100">
-
-                <div class="training-icon">
-                    <i class="bi bi-mortarboard"></i>
-                </div>
-
-                <span class="training-category">
-                    ICT Skills
-                </span>
-
-                <h3>
-                    ICT Training
-                </h3>
-
-                <p>
-                    Develop practical ICT skills for school,
-                    office work, business operations and
-                    professional development.
-                </p>
-
-            </div>
-
-        </div>
-
-
-        <!-- Training 3 -->
-        <div class="col-md-6 col-lg-4">
-
-            <div class="training-card h-100">
-
-                <div class="training-icon">
-                    <i class="bi bi-robot"></i>
-                </div>
-
-                <span class="training-category">
-                    Emerging Technology
-                </span>
-
-                <h3>
-                    Artificial Intelligence
-                </h3>
-
-                <p>
-                    Learn how modern AI tools can be used for
-                    productivity, content creation, business
-                    processes and digital innovation.
-                </p>
-
-            </div>
-
-        </div>
-
-
-        <!-- Training 4 -->
-        <div class="col-md-6 col-lg-4">
-
-            <div class="training-card h-100">
-
-                <div class="training-icon">
-                    <i class="bi bi-code-slash"></i>
-                </div>
-
-                <span class="training-category">
-                    Development
-                </span>
-
-                <h3>
-                    Web Development
-                </h3>
-
-                <p>
-                    Learn the fundamentals of building modern
-                    websites using HTML, CSS, JavaScript,
-                    Python and Django.
-                </p>
-
-            </div>
-
-        </div>
-
-
-        <!-- Training 5 -->
-        <div class="col-md-6 col-lg-4">
-
-            <div class="training-card h-100">
-
-                <div class="training-icon">
-                    <i class="bi bi-palette"></i>
-                </div>
-
-                <span class="training-category">
-                    Creative Skills
-                </span>
-
-                <h3>
-                    Graphic Design
-                </h3>
-
-                <p>
-                    Develop practical graphic design skills for
-                    branding, social media, marketing materials
-                    and digital content.
-                </p>
-
-            </div>
-
-        </div>
-
-
-        <!-- Training 6 -->
-        <div class="col-md-6 col-lg-4">
-
-            <div class="training-card h-100">
-
-                <div class="training-icon">
-                    <i class="bi bi-briefcase"></i>
-                </div>
-
-                <span class="training-category">
-                    Professional
-                </span>
-
-                <h3>
-                    Digital Business Skills
-                </h3>
-
-                <p>
-                    Learn practical digital tools and workflows
-                    that can improve productivity and support
-                    modern business operations.
-                </p>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</div>
- 
-
-</section>
-
-<!--  
-     BLOG SECTION
-       -->
-
-<section id="blog" class="blog-section py-5">
-
-
-<div class="container">
-
-    <div class="services-heading text-center mb-5">
-
-        <p class="text-primary text-uppercase fw-bold mb-2">
-            KNOWLEDGE & INSIGHTS
-        </p>
-
-        <h2 class="display-5 fw-bold mb-3">
-            Latest from Our Blog
-        </h2>
-
-        <p class="text-muted mx-auto blog-intro">
-            Helpful technology insights, practical tips and
-            ideas to help you make better use of digital tools.
-        </p>
-
-    </div>
-
-
-    <div class="row g-4">
-
-        <!-- Blog Post 1 -->
-        <div class="col-md-6 col-lg-4">
-
-            <article class="blog-card h-100">
+            <!-- BLOG POST 1 -->
+            <article class="blog-card">
 
                 <div class="blog-icon">
-                    <i class="bi bi-robot"></i>
+                    <img src="{% static 'images/ai.jpg' %}"
+                         alt="Artificial Intelligence"
+                         class="blog-image">
                 </div>
 
                 <div class="blog-content">
@@ -1224,9 +1144,7 @@
                         Artificial Intelligence
                     </span>
 
-                    <h3>
-                        How AI Can Help Small Businesses
-                    </h3>
+                    <h3>How AI Can Help Small Businesses</h3>
 
                     <p>
                         Discover practical ways businesses can
@@ -1235,24 +1153,20 @@
                     </p>
 
                     <a href="#" class="blog-link">
-                        Read Article
-                        <i class="bi bi-arrow-right"></i>
+                        Read Article →
                     </a>
 
                 </div>
 
             </article>
 
-        </div>
-
-
-        <!-- Blog Post 2 -->
-        <div class="col-md-6 col-lg-4">
-
-            <article class="blog-card h-100">
+            <!-- BLOG POST 2 -->
+            <article class="blog-card">
 
                 <div class="blog-icon">
-                    <i class="bi bi-globe2"></i>
+                    <img src="{% static 'images/web.jpg' %}"
+                         alt="Web Development"
+                         class="blog-image">
                 </div>
 
                 <div class="blog-content">
@@ -1261,9 +1175,7 @@
                         Web Development
                     </span>
 
-                    <h3>
-                        Why Every Business Needs a Website
-                    </h3>
+                    <h3>Why Every Business Needs a Website</h3>
 
                     <p>
                         Learn why a professional website can
@@ -1272,24 +1184,20 @@
                     </p>
 
                     <a href="#" class="blog-link">
-                        Read Article
-                        <i class="bi bi-arrow-right"></i>
+                        Read Article →
                     </a>
 
                 </div>
 
             </article>
 
-        </div>
-
-
-        <!-- Blog Post 3 -->
-        <div class="col-md-6 col-lg-4">
-
-            <article class="blog-card h-100">
+            <!-- BLOG POST 3 -->
+            <article class="blog-card">
 
                 <div class="blog-icon">
-                    <i class="bi bi-shield-check"></i>
+                    <img src="{% static 'images/cyber.jpg' %}"
+                         alt="Cybersecurity"
+                         class="blog-image">
                 </div>
 
                 <div class="blog-content">
@@ -1298,9 +1206,7 @@
                         Cybersecurity
                     </span>
 
-                    <h3>
-                        Simple Ways to Protect Your Computer
-                    </h3>
+                    <h3>Simple Ways to Protect Your Computer</h3>
 
                     <p>
                         Essential security practices that can
@@ -1309,24 +1215,20 @@
                     </p>
 
                     <a href="#" class="blog-link">
-                        Read Article
-                        <i class="bi bi-arrow-right"></i>
+                        Read Article →
                     </a>
 
                 </div>
 
             </article>
 
-        </div>
-
-
-        <!-- Blog Post 4 -->
-        <div class="col-md-6 col-lg-4">
-
-            <article class="blog-card h-100">
+            <!-- BLOG POST 4 -->
+            <article class="blog-card">
 
                 <div class="blog-icon">
-                    <i class="bi bi-laptop"></i>
+                    <img src="{% static 'images/basic.jpg' %}"
+                         alt="Computer Skills"
+                         class="blog-image">
                 </div>
 
                 <div class="blog-content">
@@ -1335,9 +1237,7 @@
                         Computer Tips
                     </span>
 
-                    <h3>
-                        Essential Computer Skills Everyone Should Know
-                    </h3>
+                    <h3>Essential Computer Skills Everyone Should Know</h3>
 
                     <p>
                         Useful computer skills that can improve
@@ -1346,24 +1246,20 @@
                     </p>
 
                     <a href="#" class="blog-link">
-                        Read Article
-                        <i class="bi bi-arrow-right"></i>
+                        Read Article →
                     </a>
 
                 </div>
 
             </article>
 
-        </div>
-
-
-        <!-- Blog Post 5 -->
-        <div class="col-md-6 col-lg-4">
-
-            <article class="blog-card h-100">
+            <!-- BLOG POST 5 -->
+            <article class="blog-card">
 
                 <div class="blog-icon">
-                    <i class="bi bi-code-slash"></i>
+                    <img src="{% static 'images/prog.jpg' %}"
+                         alt="Programming"
+                         class="blog-image">
                 </div>
 
                 <div class="blog-content">
@@ -1372,9 +1268,7 @@
                         Programming
                     </span>
 
-                    <h3>
-                        Getting Started with Web Development
-                    </h3>
+                    <h3>Getting Started with Web Development</h3>
 
                     <p>
                         A beginner-friendly introduction to the
@@ -1383,24 +1277,20 @@
                     </p>
 
                     <a href="#" class="blog-link">
-                        Read Article
-                        <i class="bi bi-arrow-right"></i>
+                        Read Article →
                     </a>
 
                 </div>
 
             </article>
 
-        </div>
-
-
-        <!-- Blog Post 6 -->
-        <div class="col-md-6 col-lg-4">
-
-            <article class="blog-card h-100">
+            <!-- BLOG POST 6 -->
+            <article class="blog-card">
 
                 <div class="blog-icon">
-                    <i class="bi bi-cloud-arrow-up"></i>
+                    <img src="{% static 'images/bs.jpg' %}"
+                         alt="Website Hosting"
+                         class="blog-image">
                 </div>
 
                 <div class="blog-content">
@@ -1409,9 +1299,7 @@
                         Digital Business
                     </span>
 
-                    <h3>
-                        Why Website Hosting Matters
-                    </h3>
+                    <h3>Why Website Hosting Matters</h3>
 
                     <p>
                         Understand the role of reliable hosting
@@ -1420,8 +1308,7 @@
                     </p>
 
                     <a href="#" class="blog-link">
-                        Read Article
-                        <i class="bi bi-arrow-right"></i>
+                        Read Article →
                     </a>
 
                 </div>
@@ -1432,19 +1319,13 @@
 
     </div>
 
-</div>
- 
-
 </section>
 
-
-
-<!-- 
+<!--
      WHY CHOOSE US
-      -->
+-->
 
 <section class="why-us" id="why-us">
-
 
 <div class="section-header">
 
@@ -1462,7 +1343,6 @@
     </p>
 
 </div>
-
 
 <div class="why-us-grid">
 
@@ -1483,7 +1363,6 @@
 
     </div>
 
-
     <div class="why-us-card reveal">
 
         <div class="why-us-icon">
@@ -1500,7 +1379,6 @@
         </p>
 
     </div>
-
 
     <div class="why-us-card reveal">
 
@@ -1519,7 +1397,6 @@
 
     </div>
 
-
     <div class="why-us-card reveal">
 
         <div class="why-us-icon">
@@ -1537,7 +1414,6 @@
 
     </div>
 
-
     <div class="why-us-card reveal">
 
         <div class="why-us-icon">
@@ -1554,7 +1430,6 @@
         </p>
 
     </div>
-
 
     <div class="why-us-card reveal">
 
@@ -1575,58 +1450,51 @@
 
 </div>
 
-
 </section>
 
-<!-- 
+<!--
      CALL TO ACTION
-     -->
+-->
 
-<section class="section bg-primary text-white text-center">
+<section class="section">
 
+<div>
 
-<div class="container">
-
-    <h2 class="fw-bold mb-3">
+    <h2>
         Ready to Transform Your Business with Technology?
     </h2>
 
-    <p class="lead mb-4">
+    <p>
         Let's discuss your next technology project.
     </p>
 
-    <a
-        href="#contact"
-        class="btn btn-light btn-lg px-5"
-    >
+    <a href="#contact">
         Get Started
     </a>
 
 </div>
 
-
 </section>
 
-<!--  
+<!--
      CONTACT SECTION
-     -->
+-->
 
-<section id="contact" class="contact-section py-5">
+<section id="contact" class="contact-section">
 
- 
-<div class="container">
+<div>
 
-    <div class="services-heading text-center mb-5">
+    <div class="services-heading">
 
-        <p class="text-primary text-uppercase fw-bold mb-2">
+        <p>
             GET IN TOUCH
         </p>
 
-        <h2 class="display-5 fw-bold mb-3">
+        <h2>
             Let's Work Together
         </h2>
 
-        <p class="text-muted mx-auto contact-intro">
+        <p class="contact-intro">
             Have a project, training need or technical problem?
             Get in touch with us and let's find the right
             technology solution for you.
@@ -1634,24 +1502,22 @@
 
     </div>
 
-
     <div class="contact-centered">
 
         <!-- Contact Information -->
         <div class="contact-info-column">
 
-            <div class="contact-info h-100">
+            <div class="contact-info">
 
-                <h3 class="fw-bold mb-4">
+                <h3>
                     Contact Information
                 </h3>
 
-                <p class="text-muted mb-4">
+                <p>
                     We're ready to help individuals and
                     businesses with professional ICT and
                     digital solutions.
                 </p>
-
 
                 <div class="contact-item">
 
@@ -1669,7 +1535,6 @@
 
                 </div>
 
-
                 <div class="contact-item">
 
                     <div class="contact-icon">
@@ -1685,7 +1550,6 @@
                     </div>
 
                 </div>
-
 
                 <div class="contact-item">
 
@@ -1703,7 +1567,6 @@
 
                 </div>
 
-
                 <div class="contact-item">
 
                     <div class="contact-icon">
@@ -1717,7 +1580,7 @@
                             Monday – Saturday
                         </p>
 
-                        <small class="text-muted">
+                        <small>
                             8:00 AM – 6:00 PM
                         </small>
                     </div>
@@ -1728,13 +1591,12 @@
 
         </div>
 
-
         <!-- Contact Form -->
         <div class="contact-form-column">
 
             <div class="contact-form-wrapper">
 
-                <h3 class="fw-bold mb-4">
+                <h3>
                     Send Us a Message
                 </h3>
 
@@ -1742,18 +1604,14 @@
 
                     {% csrf_token %}
 
-                    <div class="mb-3">
+                    <div>
 
-                        <label
-                            for="contactName"
-                            class="form-label"
-                        >
+                        <label for="contactName">
                             Your Name
                         </label>
 
                         <input
                             type="text"
-                            class="form-control"
                             id="contactName"
                             name="name"
                             placeholder="Enter your name"
@@ -1762,19 +1620,14 @@
 
                     </div>
 
+                    <div>
 
-                    <div class="mb-3">
-
-                        <label
-                            for="contactEmail"
-                            class="form-label"
-                        >
+                        <label for="contactEmail">
                             Email Address
                         </label>
 
                         <input
                             type="email"
-                            class="form-control"
                             id="contactEmail"
                             name="email"
                             placeholder="Enter your email"
@@ -1783,19 +1636,14 @@
 
                     </div>
 
+                    <div>
 
-                    <div class="mb-3">
-
-                        <label
-                            for="contactSubject"
-                            class="form-label"
-                        >
+                        <label for="contactSubject">
                             Subject
                         </label>
 
                         <input
                             type="text"
-                            class="form-control"
                             id="contactSubject"
                             name="subject"
                             placeholder="How can we help?"
@@ -1804,18 +1652,13 @@
 
                     </div>
 
+                    <div>
 
-                    <div class="mb-4">
-
-                        <label
-                            for="contactMessage"
-                            class="form-label"
-                        >
+                        <label for="contactMessage">
                             Message
                         </label>
 
                         <textarea
-                            class="form-control"
                             id="contactMessage"
                             name="message"
                             rows="5"
@@ -1825,11 +1668,7 @@
 
                     </div>
 
-
-                    <button
-                        type="submit"
-                        class="btn btn-primary btn-lg px-4"
-                    >
+                    <button type="submit">
                         <i class="bi bi-send me-2"></i>
                         Send Message
                     </button>
@@ -1843,7 +1682,6 @@
     </div>
 
 </div>
- 
 
 </section>
 

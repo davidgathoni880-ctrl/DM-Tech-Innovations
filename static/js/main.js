@@ -1,286 +1,276 @@
-/* 
-   DavieTechInnovations
-   MAIN JAVASCRIPT
-   */
+
+/*
+    DavieTech Innovations
+    MAIN JAVASCRIPT
+*/
 
 document.addEventListener("DOMContentLoaded", function () {
 
     "use strict";
 
 
-    /* 
-       1. NAVIGATION
-     */
-
-    const navbar =
-        document.querySelector(".navbar");
-
-    const navbarCollapse =
-        document.querySelector(".navbar-collapse");
-
-    const navigationLinks =
-        document.querySelectorAll(
-            ".navbar .nav-link, .navbar .btn"
-        );
-
-
-    navigationLinks.forEach(function (link) {
-
-        link.addEventListener(
-            "click",
-            function () {
-
-                if (
-                    navbarCollapse &&
-                    navbarCollapse.classList.contains("show") &&
-                    window.innerWidth < 992 &&
-                    window.bootstrap
-                ) {
-
-                    const collapse =
-                        bootstrap.Collapse.getInstance(
-                            navbarCollapse
-                        ) ||
-                        new bootstrap.Collapse(
-                            navbarCollapse,
-                            {
-                                toggle: false
-                            }
-                        );
-
-                    collapse.hide();
-
-                }
-
-            }
-        );
-
-    });
-
-
-    /* 
-   ACTIVE NAVIGATION LINK
+    /*
+        1. MOBILE NAVIGATION
     */
 
-const sections = document.querySelectorAll(
-    "section[id]"
-);
+    const menuToggle = document.getElementById("menuToggle");
+    const navMenu = document.getElementById("navMenu");
 
-const sectionLinks = document.querySelectorAll(
-    '.navbar .nav-link[href^="#"]'
-);
+    if (menuToggle && navMenu) {
 
-function updateActiveNavigation() {
+        menuToggle.addEventListener("click", function () {
 
-    let currentSection = "";
+            navMenu.classList.toggle("active");
 
-    sections.forEach(function (section) {
+            const isOpen = navMenu.classList.contains("active");
 
-        const sectionTop =
-            section.offsetTop - 120;
+            menuToggle.setAttribute("aria-expanded", isOpen);
 
-        if (
-            window.scrollY >= sectionTop
-        ) {
-            currentSection =
-                section.getAttribute("id");
-        }
-
-    });
-
-    sectionLinks.forEach(function (link) {
-
-        link.classList.remove("active");
-
-        if (
-            link.getAttribute("href") ===
-            "#" + currentSection
-        ) {
-            link.classList.add("active");
-        }
-
-    });
-
-    /* Highlight Home when at the top */
-    if (window.scrollY < 100) {
-
-        sectionLinks.forEach(function (link) {
-            link.classList.remove("active");
-        });
-
-        const homeLink =
-            document.querySelector(
-                '.navbar .nav-link[href="/"]'
+            menuToggle.setAttribute(
+                "aria-label",
+                isOpen ? "Close navigation menu" : "Open navigation menu"
             );
 
-        if (homeLink) {
-            homeLink.classList.add("active");
-        }
+        });
+
+        // Close the menu after clicking a navigation link
+        navMenu.querySelectorAll("a").forEach(function (link) {
+
+            link.addEventListener("click", function () {
+
+                navMenu.classList.remove("active");
+
+                menuToggle.setAttribute("aria-expanded", "false");
+
+                menuToggle.setAttribute(
+                    "aria-label",
+                    "Open navigation menu"
+                );
+
+            });
+
+        });
+
+        // Close the menu when clicking outside it
+        document.addEventListener("click", function (event) {
+
+            if (
+                !navMenu.contains(event.target) &&
+                !menuToggle.contains(event.target)
+            ) {
+
+                navMenu.classList.remove("active");
+
+                menuToggle.setAttribute("aria-expanded", "false");
+
+                menuToggle.setAttribute(
+                    "aria-label",
+                    "Open navigation menu"
+                );
+
+            }
+
+        });
+
+        // Close the menu when the screen becomes wider
+        window.addEventListener("resize", function () {
+
+            if (window.innerWidth > 768) {
+
+                navMenu.classList.remove("active");
+
+                menuToggle.setAttribute("aria-expanded", "false");
+
+                menuToggle.setAttribute(
+                    "aria-label",
+                    "Open navigation menu"
+                );
+
+            }
+
+        });
 
     }
 
-}
 
-window.addEventListener(
-    "scroll",
-    updateActiveNavigation
-);
+    /*
+        2. ACTIVE NAVIGATION LINK
+    */
 
-updateActiveNavigation();
-    /* 
-       2. NAVBAR SCROLL EFFECT
-         */
+    
+    /*
+        2. ACTIVE NAVIGATION LINK
+    */
 
-    function navbarScrollEffect() {
+    const sections = document.querySelectorAll("section[id]");
 
-        if (!navbar) {
+    const sectionLinks = document.querySelectorAll(
+        '.nav-menu a[href*="#"]'
+    );
+
+    function updateActiveNavigation() {
+
+        let currentSection = "";
+
+        sections.forEach(function (section) {
+
+            const sectionTop = section.offsetTop - 150;
+
+            if (window.scrollY >= sectionTop) {
+                currentSection = section.getAttribute("id");
+            }
+
+        });
+
+        sectionLinks.forEach(function (link) {
+
+            link.classList.remove("active");
+
+            const linkURL = new URL(link.href, window.location.origin);
+
+            if (
+                linkURL.pathname === window.location.pathname &&
+                linkURL.hash === "#" + currentSection
+            ) {
+                link.classList.add("active");
+            }
+
+        });
+
+        // Highlight Home when at the top
+        if (window.scrollY < 100) {
+
+            sectionLinks.forEach(function (link) {
+                link.classList.remove("active");
+            });
+
+            const homeLink = document.querySelector(
+                '.nav-menu a[href="/"]'
+            );
+
+            if (homeLink) {
+                homeLink.classList.add("active");
+            }
+
+        }
+
+    } // This closes updateActiveNavigation()
+
+    window.addEventListener(
+        "scroll",
+        updateActiveNavigation,
+        { passive: true }
+    );
+
+    updateActiveNavigation();
+
+    /*
+        3. HEADER SCROLL EFFECT
+    */
+
+    const siteHeader = document.querySelector(".site-header");
+
+    function headerScrollEffect() {
+
+        if (!siteHeader) {
             return;
         }
 
         if (window.scrollY > 50) {
 
-            navbar.classList.add(
-                "navbar-scrolled"
-            );
+            siteHeader.classList.add("header-scrolled");
 
         } else {
 
-            navbar.classList.remove(
-                "navbar-scrolled"
-            );
+            siteHeader.classList.remove("header-scrolled");
 
         }
 
     }
 
-
     window.addEventListener(
         "scroll",
-        navbarScrollEffect,
-        {
-            passive: true
-        }
+        headerScrollEffect,
+        { passive: true }
     );
 
-    navbarScrollEffect();
+    headerScrollEffect();
 
 
-    /* 
-       3. SMOOTH SCROLLING
-        */
+    /*
+        4. SMOOTH SCROLLING
+    */
 
-    const anchorLinks =
-        document.querySelectorAll(
-            'a[href^="#"]'
-        );
-
+    const anchorLinks = document.querySelectorAll('a[href*="#"]');
 
     anchorLinks.forEach(function (link) {
 
-        link.addEventListener(
-            "click",
-            function (event) {
+        link.addEventListener("click", function (event) {
 
-                const targetID =
-                    link.getAttribute("href");
+            const linkURL = new URL(link.href, window.location.origin);
 
-
-                if (
-                    !targetID ||
-                    targetID === "#"
-                ) {
-                    return;
-                }
-
-
-                const targetElement =
-                    document.querySelector(
-                        targetID
-                    );
-
-
-                if (targetElement) {
-
-                    event.preventDefault();
-
-
-                    const navbarHeight =
-                        navbar
-                            ? navbar.offsetHeight
-                            : 0;
-
-
-                    const targetPosition =
-                        targetElement
-                            .getBoundingClientRect()
-                            .top +
-                        window.scrollY -
-                        navbarHeight;
-
-
-                    window.scrollTo({
-
-                        top: targetPosition,
-
-                        behavior: "smooth"
-
-                    });
-
-
-                    history.pushState(
-                        null,
-                        "",
-                        targetID
-                    );
-
-                }
-
+            // Only handle links pointing to this page
+            if (linkURL.pathname !== window.location.pathname) {
+                return;
             }
-        );
+
+            const targetID = linkURL.hash;
+
+            if (!targetID || targetID === "#") {
+                return;
+            }
+
+            const targetElement = document.querySelector(targetID);
+
+            if (!targetElement) {
+                return;
+            }
+
+            event.preventDefault();
+
+            const headerHeight = siteHeader
+                ? siteHeader.offsetHeight
+                : 0;
+
+            const targetPosition =
+                targetElement.getBoundingClientRect().top +
+                window.scrollY -
+                headerHeight;
+
+            window.scrollTo({
+                top: targetPosition,
+                behavior: "smooth"
+            });
+
+            history.pushState(null, "", targetID);
+
+        });
 
     });
 
 
-      /* 
-   4. SCROLL REVEAL
-*/
+    /*
+        5. SCROLL REVEAL
+    */
 
-const revealElements =
-    document.querySelectorAll(
-        ".reveal"
-    );
+    const revealElements = document.querySelectorAll(".reveal");
 
+    if ("IntersectionObserver" in window) {
 
-if (
-    "IntersectionObserver" in window
-) {
+        const revealObserver = new IntersectionObserver(
+            function (entries, observer) {
 
-    const revealObserver =
-        new IntersectionObserver(
-            function (
-                entries,
-                observer
-            ) {
+                entries.forEach(function (entry) {
 
-                entries.forEach(
-                    function (entry) {
-
-                        if (
-                            !entry.isIntersecting
-                        ) {
-                            return;
-                        }
-
-                        entry.target.classList.add(
-                            "revealed"
-                        );
-
-                        observer.unobserve(
-                            entry.target
-                        );
-
+                    if (!entry.isIntersecting) {
+                        return;
                     }
-                );
+
+                    entry.target.classList.add("revealed");
+
+                    observer.unobserve(entry.target);
+
+                });
 
             },
             {
@@ -288,70 +278,48 @@ if (
             }
         );
 
+        revealElements.forEach(function (element) {
 
-    revealElements.forEach(
-        function (element) {
+            revealObserver.observe(element);
 
-            revealObserver.observe(
-                element
-            );
+        });
 
-        }
-    );
+    } else {
 
-} else {
+        revealElements.forEach(function (element) {
 
-    revealElements.forEach(
-        function (element) {
+            element.classList.add("revealed");
 
-            element.classList.add(
-                "revealed"
-            );
+        });
 
-        }
-    );
-
-}
+    }
 
 
-/* 
-   4B. ABOUT SECTION REVEAL
-*/
+    /*
+        6. ABOUT SECTION REVEAL
+    */
 
-const aboutSection =
-    document.querySelector(
-        ".about-section"
-    );
+    const aboutSection = document.querySelector(".about-section");
 
+    if (
+        aboutSection &&
+        "IntersectionObserver" in window
+    ) {
 
-if (
-    aboutSection &&
-    "IntersectionObserver" in window
-) {
-
-    const aboutObserver =
-        new IntersectionObserver(
+        const aboutObserver = new IntersectionObserver(
             function (entries, observer) {
 
-                entries.forEach(
-                    function (entry) {
+                entries.forEach(function (entry) {
 
-                        if (
-                            !entry.isIntersecting
-                        ) {
-                            return;
-                        }
-
-                        aboutSection.classList.add(
-                            "about-visible"
-                        );
-
-                        observer.unobserve(
-                            aboutSection
-                        );
-
+                    if (!entry.isIntersecting) {
+                        return;
                     }
-                );
+
+                    aboutSection.classList.add("about-visible");
+
+                    observer.unobserve(aboutSection);
+
+                });
 
             },
             {
@@ -359,211 +327,142 @@ if (
             }
         );
 
+        aboutObserver.observe(aboutSection);
 
-    aboutObserver.observe(
-        aboutSection
+    } else if (aboutSection) {
+
+        aboutSection.classList.add("about-visible");
+
+    }
+
+
+    /*
+        7. SERVICE AND CONTENT CARD EFFECTS
+    */
+
+    const cards = document.querySelectorAll(
+        ".service-card, .portfolio-card, .training-card, .blog-card"
     );
-
-} else if (aboutSection) {
-
-    aboutSection.classList.add(
-        "about-visible"
-    );
-
-}
-    /* 
-       5. SERVICE CARD EFFECT
-        */
-
-    const cards =
-        document.querySelectorAll(
-            ".card"
-        );
-
 
     cards.forEach(function (card) {
 
-        card.addEventListener(
-            "mouseenter",
-            function () {
+        card.addEventListener("mouseenter", function () {
 
-                card.classList.add(
-                    "card-hover"
-                );
+            card.classList.add("card-hover");
 
-            }
-        );
+        });
 
+        card.addEventListener("mouseleave", function () {
 
-        card.addEventListener(
-            "mouseleave",
-            function () {
+            card.classList.remove("card-hover");
 
-                card.classList.remove(
-                    "card-hover"
-                );
-
-            }
-        );
+        });
 
     });
 
 
-    /* 
-       6. BACK TO TOP BUTTON
-         */
+    /*
+        8. BACK TO TOP BUTTON
+    */
 
-    let backToTop =
-        document.getElementById(
-            "backToTop"
-        );
-
+    let backToTop = document.getElementById("backToTop");
 
     if (!backToTop) {
 
-        backToTop =
-            document.createElement(
-                "button"
-            );
+        backToTop = document.createElement("button");
 
-        backToTop.id =
-            "backToTop";
+        backToTop.id = "backToTop";
 
-        backToTop.type =
-            "button";
+        backToTop.type = "button";
 
         backToTop.setAttribute(
             "aria-label",
             "Back to top"
         );
 
-        backToTop.innerHTML =
-            '<i class="bi bi-arrow-up"></i>';
+        backToTop.textContent = "↑";
 
-        document.body.appendChild(
-            backToTop
-        );
+        document.body.appendChild(backToTop);
 
     }
 
-
     function updateBackToTop() {
 
-        if (
-            window.scrollY > 500
-        ) {
+        if (window.scrollY > 500) {
 
-            backToTop.classList.add(
-                "show"
-            );
+            backToTop.classList.add("show");
 
         } else {
 
-            backToTop.classList.remove(
-                "show"
-            );
+            backToTop.classList.remove("show");
 
         }
 
     }
-
 
     window.addEventListener(
         "scroll",
         updateBackToTop,
-        {
-            passive: true
-        }
+        { passive: true }
     );
 
+    backToTop.addEventListener("click", function () {
 
-    backToTop.addEventListener(
-        "click",
-        function () {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
 
-            window.scrollTo({
-
-                top: 0,
-
-                behavior: "smooth"
-
-            });
-
-        }
-    );
-
+    });
 
     updateBackToTop();
 
 
     /*
-       7. DISABLE EMPTY # LINKS
-        */
+        9. DISABLE EMPTY LINKS
+    */
 
-    const emptyLinks =
-        document.querySelectorAll(
-            'a[href="#"]'
-        );
+    const emptyLinks = document.querySelectorAll('a[href="#"]');
 
+    emptyLinks.forEach(function (link) {
 
-    emptyLinks.forEach(
-        function (link) {
+        link.addEventListener("click", function (event) {
 
-            link.addEventListener(
-                "click",
-                function (event) {
+            event.preventDefault();
 
-                    event.preventDefault();
+        });
 
-                }
-            );
-
-        }
-    );
+    });
 
 
     /*
-       8. PAGE LOADED
-       */
+        10. PAGE LOADED
+    */
 
-    window.addEventListener(
-        "load",
-        function () {
-
-            document.body.classList.add(
-                "page-loaded"
-            );
-
-        }
-    );
+    document.body.classList.add("page-loaded");
 
 
-    /* 
-       9. REDUCED MOTION
-       */
+    /*
+        11. REDUCED MOTION
+    */
 
-    const reducedMotion =
-        window.matchMedia(
-            "(prefers-reduced-motion: reduce)"
-        ).matches;
-
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
 
     if (reducedMotion) {
 
-        document.documentElement.classList.add(
-            "reduce-motion"
-        );
+        document.documentElement.classList.add("reduce-motion");
 
     }
 
 
     /*
-       10. CONSOLE TEST
-       */
+        12. CONSOLE MESSAGE
+    */
 
     console.log(
-        "DM Tech Innovations JavaScript loaded successfully."
+        "DavieTech Innovations JavaScript loaded successfully."
     );
 
 });
-

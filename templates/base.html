@@ -4,370 +4,128 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
-    <!-- Basic Page Information -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- SEO -->
-    <meta name="description" content="Professional ICT, web development, AI, computer repair, graphic design, web hosting and digital solutions.">
-    <meta name="keywords" content="ICT, web design, Django, AI, computer repair, graphic design, e-commerce, hosting">
+    <meta name="description" content="DavieTech Innovations provides ICT, web development, AI and digital solutions for businesses.">
+
     <meta name="author" content="DavieTech Innovations">
 
-    <!-- Page Title -->
     <title>{% block title %}DavieTech Innovations | ICT & Digital Solutions{% endblock %}</title>
 
-    <!-- Bootstrap CSS -->
-    <link
-        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-        rel="stylesheet"
-    >
+    <link rel="icon" type="image/svg+xml" href="{% static 'images/favicon.svg' %}">
 
-    <!-- Bootstrap Icons -->
-    <link
-        rel="stylesheet"
-        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
-    >
-
-    <!-- Website Favicon -->
-<link
-    rel="icon"
-    type="image/svg+xml"
-    href="{% static 'images/favicon.svg' %}"
->
-
-    <!-- Our Custom CSS -->
-   <link rel="stylesheet" href="{% static 'css/style.css' %}">
-
-    
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
 </head>
 
 <body>
 
-     {% if messages %}
-    <div class="container mt-3">
-        {% for message in messages %}
-            <div class="alert alert-success alert-dismissible fade show" role="alert">
-                <i class="bi bi-check-circle-fill me-2"></i>
-                {{ message }}
-                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
-            </div>
-        {% endfor %}
-    </div>
-{% endif %}
+    <!-- Navigation -->
+    <header class="site-header">
+        <nav class="main-navigation">
 
+            <a href="{% url 'home' %}" class="site-logo">
+                <img src="{% static 'images/davietech-logo.svg' %}" alt="DavieTech Innovations">
+            </a>
 
-   
-  
-   
-<!-- NAVIGATION BAR -->
-
-<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
-    <div class="container">
-
-        <!-- Company Logo -->
-       
-<a class="navbar-brand d-flex align-items-center" href="/">
-    <img src="{% static 'images/davietech-logo.svg' %}"
-         alt="DavieTech Innovations"
-         class="site-logo">
-</a>
-
-
-            <!-- Mobile Menu Button -->
-            <button
-                class="navbar-toggler"
-                type="button"
-                data-bs-toggle="collapse"
-                data-bs-target="#mainNavbar"
-                aria-controls="mainNavbar"
-                aria-expanded="false"
-                aria-label="Toggle navigation"
-            >
-                <span class="navbar-toggler-icon"></span>
+            <button class="menu-toggle" id="menuToggle"
+                    type="button" aria-label="Open navigation menu"
+                    aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
             </button>
 
-            <!-- Navigation Links -->
-            <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="{% url 'home' %}">Home</a></li>
+                <li><a href="{% url 'home' %}#about">About</a></li>
+                <li><a href="{% url 'home' %}#services">Services</a></li>
+                <li><a href="{% url 'home' %}#training">Training</a></li>
+                <li><a href="{% url 'home' %}#pricing">Pricing</a></li>
+                <li><a href="{% url 'home' %}#portfolio">Portfolio</a></li>
+                <li><a href="{% url 'home' %}#blog">Blog</a></li>
+                <li><a href="{% url 'home' %}#contact" style="background-color: rgb(6, 104, 232); padding: 10px 20px; color: white; border-radius: 10px;">Contact Us</a></li>
+            </ul>
 
-                <ul class="navbar-nav ms-auto align-items-lg-center">
+        </nav>
+    </header>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="/">
-                            Home
-                        </a>
-                    </li>
+    <!-- Django Messages -->
+    {% if messages %}
+    <div class="messages-container">
+        {% for message in messages %}
+        <div class="message {{ message.tags }}">
+            {{ message }}
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="#about">
-                            About
-                        </a>
-                    </li>
+    <!-- Main Content -->
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="#services">
-                            Services
-                        </a>
-                    </li>
+    <!-- Footer -->
+    <footer class="site-footer">
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="#portfolio">
-                            Portfolio
-                        </a>
-                    </li>
+        <div class="footer-container">
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="#training">
-                            Training
-                        </a>
-                    </li>
+            <div class="footer-column">
+                <h3>DavieTech Innovations</h3>
+                <p>
+                    Providing reliable ICT, web development,
+                    AI and digital solutions to help businesses grow.
+                </p>
+            </div>
 
-                    <li class="nav-item">
-                        <a class="nav-link" href="#blog">
-                            Blog
-                        </a>
-                    </li>
-
-                    <li class="nav-item">
-                        <a class="nav-link" href="#pricing">
-                            Pricing
-                        </a>
-
-                    </li>
-
-                    <li class="nav-item ms-lg-2">
-                        <a class="btn btn-primary px-4" href="#contact">
-                            Contact Us
-                        </a>
-                    </li>
-
+            <div class="footer-column">
+                <h3>Our Services</h3>
+                <ul>
+                    <li><a href="{% url 'home' %}#services">Computer Services</a></li>
+                    <li><a href="{% url 'home' %}#services">Web Development</a></li>
+                    <li><a href="{% url 'home' %}#services">AI Solutions</a></li>
+                    <li><a href="{% url 'home' %}#services">ICT Training</a></li>
                 </ul>
+            </div>
 
+            <div class="footer-column">
+                <h3>Quick Links</h3>
+                <ul>
+                    <li><a href="{% url 'home' %}">Home</a></li>
+                    <li><a href="{% url 'home' %}#about">About Us</a></li>
+                    <li><a href="{% url 'home' %}#portfolio">Portfolio</a></li>
+                    <li><a href="{% url 'home' %}#contact">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Contact Us</h3>
+                <p>Phone: +254 118278133</p>
+                <p>Location: Kenya</p>
+                <p>
+                    WhatsApp:
+                    <a href="https://wa.me/254118278133" target="_blank" rel="noopener">
+                        Chat with us
+                    </a>
+                </p>
             </div>
 
         </div>
 
-    </nav>
-
-
-   
-    <!-- MAIN CONTENT -->
-   
-
-    <main>
-
-        {% block content %}
-
-        {% endblock %}
-
-    </main>
-
-
-   
-    <!-- FOOTER -->
-  
-
-    <footer class="footer bg-dark text-white">
-
-        <div class="container">
-
-            <div class="row py-5">
-
-                <!-- Company Information -->
-                <div class="col-lg-4 mb-4">
-
-                    <h5 class="fw-bold">
-                        <i class="bi bi-cpu"></i>
-                        DavieTech Innovations
-                    </h5>
-
-                    <p class="text-light">
-                        Providing professional ICT, web development,
-                        AI, computer support and digital solutions
-                        for individuals and businesses.
-                    </p>
-
-                </div>
-
-
-                <!-- Services -->
-                <div class="col-lg-2 col-md-4 mb-4">
-
-                    <h6 class="fw-bold">
-                        Services
-                    </h6>
-
-                    <ul class="list-unstyled">
-
-                        <li>
-                            <a href="#services" class="footer-link">
-                                Web Design
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="#services" class="footer-link">
-                                Computer Repair
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="#services" class="footer-link">
-                                AI Solutions
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="#services" class="footer-link">
-                                Graphic Design
-                            </a>
-                        </li>
-
-                    </ul>
-
-                </div>
-
-
-                <!-- Company -->
-                <div class="col-lg-2 col-md-4 mb-4">
-
-                    <h6 class="fw-bold">
-                        Company
-                    </h6>
-
-                    <ul class="list-unstyled">
-
-                        <li>
-                            <a href="#about" class="footer-link">
-                                About Us
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="#portfolio" class="footer-link">
-                                Portfolio
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="#training" class="footer-link">
-                                Training
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="#blog" class="footer-link">
-                                Blog
-                            </a>
-                        </li>
-
-                    </ul>
-
-                </div>
-
-
-                <!-- Contact -->
-                <div class="col-lg-4 col-md-4 mb-4">
-
-                    <h6 class="fw-bold">
-                        Contact Us
-                    </h6>
-
-                    <p>
-                        <i class="bi bi-telephone"></i>
-                        +254 118278133
-                    </p>
-
-                    <p>
-                        <i class="bi bi-envelope"></i>
-                        info@comingsoon.com
-                    </p>
-
-                    <p>
-                        <i class="bi bi-geo-alt"></i>
-                        Kenya
-                    </p>
-
-                    <!-- Social Media -->
-
-                    <div class="social-links mt-3">
-
-                        <a href="https://www.facebook.com/profile.php?id=61591589619619" class="social-link">
-                            <i class="bi bi-facebook"></i>
-                        </a>
-
-                        <a href="https://instagram.com/davietechinnovations?exln=MTM3aHZ5cXh4bm5mdA%3D%3D" class="social-link">
-                            <i class="bi bi-instagram"></i>
-                        </a>
-
-                        <a href="https://www.linkedin.com/in/david-m-8459773a7/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base%3Bkc%2FZwuzTTLe0IzFGfuCC4g%3D%3D" class="social-link">
-                            <i class="bi bi-linkedin"></i>
-                        </a>
-
-                        <a href="#" class="social-link">
-                            <i class="bi bi-whatsapp"></i>
-                        </a>
-
-                        <a href="https://wa.me/254118278133"
-                             target="_blank"
-                             rel="noopener noreferrer"
-                             aria-label="Chat with DavieTech Innovations on WhatsApp">
-                         <i class="bi bi-whatsapp"></i>
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- Copyright -->
-
-            <div class="border-top border-secondary py-3 text-center">
-
-                <p class="mb-0">
-                    &copy; {% now "Y" %}
-                    DavieTech Innovations
-                    All Rights Reserved.
-                </p>
-
-            </div>
-
+        <div class="footer-bottom">
+            <p>&copy; {% now "Y" %} DavieTech Innovations. All rights reserved.</p>
         </div>
 
     </footer>
 
-
-   
-    <!-- BOOTSTRAP JAVASCRIPT -->
-   
-
-    <script
-        src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
-    </script>
-
-
-   
-    <!-- OUR CUSTOM JAVASCRIPT --> 
-   
+    <!-- AI Assistant -->
+    <a href="{% url 'ai_chat_page' %}" class="ai-assistant-button">
+        AI Assistant
+    </a>
 
     <script src="{% static 'js/main.js' %}"></script>
 
-    <!-- AI ASSISTANT BUTTON -->
-
-<a href="{% url 'ai_chat_page' %}"
-   class="ai-assistant-button"
-   title="Chat with DavieTech AI Assistant">
-
-    <i class="bi bi-robot"></i>
-
-    <span>AI Assistant</span>
-
-</a>
-
-
-
 </body>
-
 </html>
